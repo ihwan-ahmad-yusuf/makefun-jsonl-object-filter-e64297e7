@@ -1,0 +1,1 @@
+const f=require("fs"),i=process.env.MAKEFUN_INPUT_DIR||"/input",o=process.env.MAKEFUN_OUTPUT_DIR||"/output",n=f.readdirSync(i)[0],b=f.readFileSync(i+"/"+n,"utf8");let y="";for(let s of b.split("\n")){if(!s)continue;try{let v=JSON.parse(s);if(v&&typeof v=="object"&&!Array.isArray(v))y+=s+"\n"}catch(e){}}f.writeFileSync(o+"/"+n.replace(/\.in$/,"")+".out",y)
